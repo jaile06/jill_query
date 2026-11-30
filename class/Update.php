@@ -32,7 +32,6 @@ class Update
     {
         global $xoopsDB;
         $sql = "show columns from " . $xoopsDB->prefix("jill_query") . " where Field='ispublic' && Type=\"enum('0','1')\"";
-        // die($sql);
         $result = $xoopsDB->query($sql) or Utility::web_error($sql);
         if (empty($result->num_rows)) {
             return false;

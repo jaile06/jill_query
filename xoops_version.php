@@ -13,7 +13,7 @@ $modversion['image']       = 'images/logo.png';
 $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date']        = '2026-11-26';
+$modversion['release_date']        = '2026/11/26'; // 核心 ModuleAdmin::renderAbout() 只拆 '/'
 $modversion['module_website_url']  = 'https://github.com/tnjaile/';
 $modversion['module_website_name'] = _MI_JILLQUERY_AUTHOR_WEB;
 $modversion['module_status']       = 'release';

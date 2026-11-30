@@ -1,23 +1,74 @@
 <div id="help-template" class="outer">
     <h1 class="head">協助：
-        <a class="ui-corner-all tooltip" href="<{$xoops_url}>/modules/mymodule/admin/index.php"
-           title="回到模組管理首頁"> 模組名稱
-           <img src="<{xoAdminIcons home.png}>" alt="回到模組管理首頁"/>
+        <a class="ui-corner-all tooltip" href="<{$xoops_url}>/modules/jill_query/admin/index.php"
+           title="回到模組管理首頁"> 簡易查詢系統
+           <img src="<{xoAdminIcons 'home.png'}>" alt="回到模組管理首頁"/>
         </a></h1>
     <!-- -----Help Content ---------- -->
 
     <h4 class="odd">說明</h4>
-
     <p class="even">
-        此模組為...
-</p>
- 		   <h4 class="odd">安裝/反安裝</h4>
+        承辦人把名單（Excel）匯入成「查詢事件」，使用者在前台填入指定欄位（如座號、姓名、身分證末碼）後，只會看到符合條件的那幾筆資料。適合成績查詢、錄取名單、領獎名冊等用途。
+    </p>
 
-無特殊需求，循標準安裝程序來安裝模組即可 – 解壓模組，並將模組上傳至 modules 目錄，從後台的「模組」管理界面中的「安裝模組」來進行安裝即可。若您需要更詳細的安裝說明，請觀看 <a href="http://goo.gl/adT2i">XOOPS 操作手冊（英文版）</a>.<br /><br /></p>
-<h4 class="odd">操作指南</h4>
-    <p class="even">
-        內容撰寫中...
+    <h4 class="odd">安裝需求</h4>
+    <ul class="even">
+        <li>XOOPS 2.7.4（相容 2.5.11），PHP 8.3 以上。</li>
+        <li>需先安裝 TadTools 與 tad_base 模組（Excel 讀寫使用 tad_base 內的 PhpSpreadsheet）。</li>
+        <li>匯入 <code>.xlsx</code> 需要 PHP 的 <code>zip</code> 擴充；<code>.xls</code> 不需要。缺少時匯入頁會出現提示。</li>
+    </ul>
+
+    <h4 class="odd">建立查詢事件</h4>
+    <p class="even">有兩種方式：</p>
+    <ol class="even">
+        <li><strong>匯入並建立</strong>：直接上傳 Excel，檔名即事件名稱，第 1 列為欄位名稱，其餘列一併匯入為資料。
+            <ul>
+                <li>欄位名稱前加 <code>*</code>：設為搜尋欄位。</li>
+                <li>欄位名稱前加 <code>!</code>：設為「登入 Email」欄位（欄名會改為 <code>email</code>）。匯入後請到【資料管理】編輯事件，把「公開」改為「以登入的EMAIL查詢」並儲存。</li>
+            </ul>
+        </li>
+        <li><strong>資料管理 → 新增事件</strong>：手動填寫名稱、說明、承辦人 Email、查詢密碼、可讀取群組與標籤，儲存後到【設定匯入欄位】逐一新增欄位，再由承辦人匯入資料。</li>
+    </ol>
+
+    <h4 class="odd">事件設定</h4>
+    <ul class="even">
+        <li><strong>承辦人 Email</strong>：可填多個，以分號、逗號、空白或換行分隔。登入 Email 符合的會員可在前台管理這個事件的資料（只能看、改、刪自己匯入的資料列；管理員可管理全部）。</li>
+        <li><strong>查詢密碼</strong>：有設定時，前台查詢必須輸入正確密碼。</li>
+        <li><strong>公開</strong>：
+            <ul>
+                <li>登入查詢：依「可讀取群組」決定誰能查詢。</li>
+                <li>是：除查詢外，另提供「觀看所有公開資料」頁，並可用於「公開資料區塊」。</li>
+                <li>以登入的EMAIL查詢：<code>email</code> 欄位由系統自動帶入登入者的 Email，使用者只能查到自己的資料；訪客群組會自動排除，搜尋方式固定為 AND。</li>
+            </ul>
+        </li>
+        <li><strong>標籤</strong>：在【標籤管理】建立並啟用後才能選用，前台可依標籤篩選事件。</li>
+    </ul>
+
+    <h4 class="odd">設定欄位與搜尋方式</h4>
+    <ul class="even">
+        <li><strong>以此欄位搜尋</strong>：出現在前台查詢表單。</li>
+        <li><strong>顯示欄位</strong>：出現在查詢結果中。</li>
+        <li><strong>啟用關鍵字查詢</strong>：僅對搜尋欄位有效，輸入部分文字即可比對（未啟用時需完全相符）。</li>
+        <li>欄位名稱可直接點擊修改，拖曳 <i class="fa fa-sort"></i> 可調整順序；已有資料的欄位不能刪除。</li>
+        <li><strong>設定搜尋運算符</strong>：有兩個以上搜尋欄位時可選 AND（所有欄位都要填且都要符合）或 OR（填任一欄位即可）。</li>
+    </ul>
+
+    <h4 class="odd">承辦人匯入資料</h4>
+    <ul class="even">
+        <li>在前台事件頁點【匯入資料】，先下載範本檔，依範本欄位順序填寫後上傳（第 1 列表頭會略過）。</li>
+        <li>「清除舊資料後匯入」會先刪除自己先前匯入的資料；「接續資料編號匯入」則接在既有資料後面。</li>
+        <li>公式取計算結果，日期格式轉為 <code>年-月-日</code>。</li>
+        <li>匯入後可直接點擊儲存格修改，或刪除單列；「以登入的EMAIL查詢」的事件另可下載會員姓名與 Email 清單。</li>
+    </ul>
+
+    <h4 class="odd">區塊</h4>
+    <ul class="even">
+        <li><strong>目前可查詢項目</strong>：在區塊中直接顯示指定事件的查詢表單。</li>
+        <li><strong>公開資料區塊</strong>：列出指定公開事件的資料，可設定顯示筆數。</li>
+    </ul>
+
+    <h4 class="odd">匯出</h4>
+    <p class="even">管理員可在【資料管理】點【匯出EXCEL】，下載事件的全部資料。</p>
 
     <!-- -----Help Content ---------- -->
-
 </div>

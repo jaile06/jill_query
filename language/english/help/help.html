@@ -1,23 +1,74 @@
 <div id="help-template" class="outer">
-    <h1 class="head">協助：
-        <a class="ui-corner-all tooltip" href="<{$xoops_url}>/modules/mymodule/admin/index.php"
-           title="回到模組管理首頁"> 模組名稱
-           <img src="<{xoAdminIcons home.png}>" alt="回到模組管理首頁"/>
+    <h1 class="head">Help:
+        <a class="ui-corner-all tooltip" href="<{$xoops_url}>/modules/jill_query/admin/index.php"
+           title="Back to the module administration"> Simple query system
+           <img src="<{xoAdminIcons 'home.png'}>" alt="Back to the module administration"/>
         </a></h1>
     <!-- -----Help Content ---------- -->
 
-    <h4 class="odd">說明</h4>
-
+    <h4 class="odd">Description</h4>
     <p class="even">
-        此模組為...
-</p>
- 		   <h4 class="odd">安裝/反安裝</h4>
+        An undertaker imports a list (Excel) as a "query event". Users fill in the specified fields on the front end (such as seat number, name, or the last digits of an ID) and see only the matching rows. Useful for score lookups, admission lists, award rosters and similar.
+    </p>
 
-無特殊需求，循標準安裝程序來安裝模組即可 – 解壓模組，並將模組上傳至 modules 目錄，從後台的「模組」管理界面中的「安裝模組」來進行安裝即可。若您需要更詳細的安裝說明，請觀看 <a href="http://goo.gl/adT2i">XOOPS 操作手冊（英文版）</a>.<br /><br /></p>
-<h4 class="odd">操作指南</h4>
-    <p class="even">
-        內容撰寫中...
+    <h4 class="odd">Requirements</h4>
+    <ul class="even">
+        <li>XOOPS 2.7.4 (compatible with 2.5.11), PHP 8.3 or later.</li>
+        <li>The TadTools and tad_base modules must be installed (Excel files are read and written with the PhpSpreadsheet bundled in tad_base).</li>
+        <li>Importing <code>.xlsx</code> requires the PHP <code>zip</code> extension; <code>.xls</code> does not. The import page shows a notice when it is missing.</li>
+    </ul>
+
+    <h4 class="odd">Creating a query event</h4>
+    <p class="even">There are two ways:</p>
+    <ol class="even">
+        <li><strong>Import and create</strong>: upload an Excel file. The file name becomes the event name, row 1 holds the field names, and the remaining rows are imported as data.
+            <ul>
+                <li>Prefix a field name with <code>*</code> to make it a search field.</li>
+                <li>Prefix a field name with <code>!</code> to make it the login email field (the field is renamed <code>email</code>). After importing, edit the event in [Data Management], set "Public" to "query by member-email" and save.</li>
+            </ul>
+        </li>
+        <li><strong>Data Management → Add event</strong>: enter the name, description, undertaker emails, query password, readable groups and tag. After saving, add the fields one by one in [Set import field]; the undertaker then imports the data.</li>
+    </ol>
+
+    <h4 class="odd">Event settings</h4>
+    <ul class="even">
+        <li><strong>Undertaker email</strong>: several addresses may be entered, separated by semicolons, commas, spaces or line breaks. Members whose login email matches can manage this event's data on the front end (only the rows they imported themselves; administrators can manage all rows).</li>
+        <li><strong>Query password</strong>: when set, the front-end query requires the correct password.</li>
+        <li><strong>Public</strong>:
+            <ul>
+                <li>login enquiry: the readable groups decide who can query.</li>
+                <li>Yes: in addition to querying, a "View all public information" page is available, and the event can be used in the public data block.</li>
+                <li>query by member-email: the <code>email</code> field is filled with the logged-in user's email by the system, so users can only find their own rows. The anonymous group is removed automatically and the search operator is fixed to AND.</li>
+            </ul>
+        </li>
+        <li><strong>Tag</strong>: tags must be created and enabled in [Tag Management] before they can be chosen. Visitors can filter events by tag on the front end.</li>
+    </ul>
+
+    <h4 class="odd">Fields and search operator</h4>
+    <ul class="even">
+        <li><strong>Search in this field</strong>: shown on the front-end query form.</li>
+        <li><strong>Display column</strong>: shown in the query results.</li>
+        <li><strong>Enable keyword query</strong>: applies to search fields only; a partial value matches (otherwise the value must match exactly).</li>
+        <li>Click a field name to rename it, and drag <i class="fa fa-sort"></i> to reorder. Fields that already hold data cannot be deleted.</li>
+        <li><strong>Set search operator</strong>: with two or more search fields, choose AND (every field must be filled in and match) or OR (any one field is enough).</li>
+    </ul>
+
+    <h4 class="odd">Importing data (undertakers)</h4>
+    <ul class="even">
+        <li>On the front-end event page, click [Import data], download the template file, fill it in following the template's column order and upload it (the header row is skipped).</li>
+        <li>"Import after clearing old data" first deletes the rows you imported before; the other option appends the new rows after the existing ones.</li>
+        <li>Formulas are imported as their calculated values, and dates are converted to <code>YYYY-MM-DD</code>.</li>
+        <li>After importing, click a cell to edit it, or delete a single row. Events set to "query by member-email" also offer a download of member names and emails.</li>
+    </ul>
+
+    <h4 class="odd">Blocks</h4>
+    <ul class="even">
+        <li><strong>Projects currently available for query</strong>: shows the query form of a chosen event inside the block.</li>
+        <li><strong>Public data block</strong>: lists the rows of a chosen public event; the number of rows is configurable.</li>
+    </ul>
+
+    <h4 class="odd">Export</h4>
+    <p class="even">Administrators can click [Export EXCEL] in [Data Management] to download all rows of an event.</p>
 
     <!-- -----Help Content ---------- -->
-
 </div>
