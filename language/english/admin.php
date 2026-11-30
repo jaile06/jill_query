@@ -33,7 +33,7 @@ define('_MA_JILLQUERY_IMPORT_NOTE5', 'After importing, please remember to set th
 define('_MA_JILLQUERY_IMPORT_NOTE6', 'The more data, the longer the import time, please be patient.');
 define('_MA_JILLQUERY_IMPORT_NOTE7', 'Sample file: <a href="http://120.115.2.90/uploads/Taiwan National Elementary School Communication Information.xlsx">Taiwan National Elementary School Communication Information.xlsx</a>');
 
-//setsearch.php
+//setcol.php
 define('_MA_JILLQUERY_SETCOL_STEP1', 'Please first click [Set the search operator] method');
 define('_MA_JILLQUERY_SETCOL_STEP2', '(Foreground query page [Sketch])');
 define('_MA_JILLQUERY_SEARCH', 'Query');

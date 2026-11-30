@@ -32,7 +32,6 @@ class Update
     {
         global $xoopsDB;
         $sql = "show columns from " . $xoopsDB->prefix("jill_query") . " where Field='ispublic' && Type=\"enum('0','1')\"";
-        // die($sql);
         $result = $xoopsDB->query($sql) or Utility::web_error($sql);
         if (empty($result->num_rows)) {
             return false;
@@ -270,10 +269,29 @@ class Update
         return true;
     }
 
-    public static function del_interface()
+    // 刪除舊版留下的檔案與目錄（覆蓋升級不會移除）；舊入口檔沒有新版的權限與 token 檢查，不能留著
+    public static function del_residue()
     {
-        if (file_exists(XOOPS_ROOT_PATH . '/modules/jill_query/interface_menu.php')) {
-            unlink(XOOPS_ROOT_PATH . '/modules/jill_query/interface_menu.php');
+        $paths = [
+            // 2.5 以前
+            'interface_menu.php',
+            // 3.0 改寫前的入口檔與函式庫
+            'function.php', 'function_block.php', 'redirect.php', 'save_col_val.php', 'excel_sample.php', 'excel_users.php', 'desktop.ini',
+            'admin/change_enable.php', 'admin/export.php', 'admin/main_ajax.php', 'admin/save_qc_title.php', 'admin/save_sort.php', 'admin/setsearch.php',
+            'class/Helper.php',
+            // 3.0 改寫前的樣板
+            'templates/b3', 'templates/b4', 'templates/b4.tpl', 'templates/blocks/b3', 'templates/blocks/b4', 'templates/blocks/b4.tpl',
+            'templates/jill_query_adm_setsearch.tpl', 'templates/jill_query_form.tpl', 'templates/jill_query_list_data.tpl', 'templates/jill_query_show.tpl',
+            // 未使用的樣式、圖片與佔位文件
+            'css', 'images/icons', 'images/no.gif', 'images/yes.gif',
+            'images/admin/button.png', 'images/admin/help.png', 'images/admin/xoopsmicrobutton.gif',
+            'docs/credits.txt', 'docs/install.txt', 'docs/lang_diff.txt', 'docs/readme.txt',
+        ];
+        $dir = XOOPS_ROOT_PATH . '/modules/jill_query/';
+        foreach ($paths as $path) {
+            if (file_exists($dir . $path)) {
+                Utility::rrmdir($dir . $path);
+            }
         }
     }
 }
