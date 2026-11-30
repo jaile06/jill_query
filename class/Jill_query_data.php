@@ -127,7 +127,7 @@ class Jill_query_data
         $qsn = (int) $query['qsn'];
 
         $sql     = 'SELECT `ssn` FROM `' . $xoopsDB->prefix('jill_query_sn') . "` WHERE `qsn` = '{$qsn}' ORDER BY `qrSort`, `ssn`";
-        $PageBar = Utility::getPageBar($sql, 20, 10, '', "op=public_query&qsn={$qsn}");
+        $PageBar = Utility::getPageBar($sql, 20, 10);
         $result  = $xoopsDB->query($PageBar['sql']) or Utility::web_error($PageBar['sql'], __FILE__, __LINE__);
         $ssns    = [];
         while (list($ssn) = $xoopsDB->fetchRow($result)) {
@@ -214,13 +214,12 @@ class Jill_query_data
             $sql = 'SELECT DISTINCT b.`ssn`, b.`qrSort` FROM `' . $xoopsDB->prefix('jill_query_col_value') . "` AS a
                 JOIN `{$sn_tb}` AS b ON a.`ssn` = b.`ssn`
                 WHERE b.`qsn` = '{$qsn}' AND a.`qcsn` = '{$kw_qcsn}' AND a.`fillValue` LIKE '%{$kw}%' " . self::owner_where('b.') . ' ORDER BY b.`qrSort`';
-            $url_other = 'qsn=' . $qsn . '&kw_qcsn=' . $kw_qcsn . '&keyword=' . rawurlencode($keyword);
         } else {
-            $sql       = "SELECT `ssn`, `qrSort` FROM `{$sn_tb}` WHERE `qsn` = '{$qsn}' " . self::owner_where() . ' ORDER BY `qrSort`, `ssn`';
-            $url_other = "qsn={$qsn}";
-            $keyword   = '';
+            $sql     = "SELECT `ssn`, `qrSort` FROM `{$sn_tb}` WHERE `qsn` = '{$qsn}' " . self::owner_where() . ' ORDER BY `qrSort`, `ssn`';
+            $keyword = '';
         }
-        $PageBar = Utility::getPageBar($sql, 20, 10, '', $url_other);
+        // PageBar 會自動帶入目前的 GET 參數（qsn、kw_qcsn、keyword），不需另傳 url_other
+        $PageBar = Utility::getPageBar($sql, 20, 10);
         $result  = $xoopsDB->query($PageBar['sql']) or Utility::web_error($PageBar['sql'], __FILE__, __LINE__);
         $ssns    = [];
         while (list($ssn) = $xoopsDB->fetchRow($result)) {
