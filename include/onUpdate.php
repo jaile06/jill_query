@@ -25,42 +25,48 @@ if (!class_exists('XoopsModules\Jill_query\Update')) {
 
 function xoops_module_update_jill_query($module, $old_version)
 {
-    if (Update::chk_chk11()) {
-        Update::go_update11();
-    }
+    try {
+        if (Update::chk_chk11()) {
+            Update::go_update11();
+        }
 
-    if (Update::chk_chk1()) {
-        Update::go_update1();
-    }
-    if (Update::chk_chk2()) {
-        Update::go_update2();
-    }
-    if (Update::chk_chk3()) {
-        Update::go_update3();
-    }
-    if (Update::chk_chk4()) {
-        Update::go_update4();
-    }
-    if (Update::chk_chk5()) {
-        Update::go_update5();
-    }
-    if (Update::chk_chk6()) {
-        Update::go_update6();
-    }
-    if (Update::chk_chk7()) {
-        Update::go_update7();
-    }
+        if (Update::chk_chk1()) {
+            Update::go_update1();
+        }
+        if (Update::chk_chk2()) {
+            Update::go_update2();
+        }
+        if (Update::chk_chk3()) {
+            Update::go_update3();
+        }
+        if (Update::chk_chk4()) {
+            Update::go_update4();
+        }
+        if (Update::chk_chk5()) {
+            Update::go_update5();
+        }
+        if (Update::chk_chk6()) {
+            Update::go_update6();
+        }
+        if (Update::chk_chk7()) {
+            Update::go_update7();
+        }
 
-    if (Update::chk_chk8()) {
-        Update::go_update8();
-    }
-    if (!Update::chk_chk9()) {
-        Update::go_update9();
-    }
+        if (Update::chk_chk8()) {
+            Update::go_update8();
+        }
+        if (!Update::chk_chk9()) {
+            Update::go_update9();
+        }
 
-    if (!Update::chk_chk10()) {
-        Update::go_update10();
+        if (!Update::chk_chk10()) {
+            Update::go_update10();
+        }
+        Update::del_interface();
+    } catch (\Exception $e) {
+        // web_error() 會拋例外，交回核心顯示升級失敗
+        $module->setErrors($e->getMessage());
+        return false;
     }
-    Update::del_interface();
     return true;
 }
