@@ -62,7 +62,7 @@ function xoops_module_update_jill_query($module, $old_version)
         if (!Update::chk_chk10()) {
             Update::go_update10();
         }
-        Update::del_interface();
+        Update::del_residue();
     } catch (\Exception $e) {
         // web_error() 會拋例外，交回核心顯示升級失敗
         $module->setErrors($e->getMessage());
