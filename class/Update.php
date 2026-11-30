@@ -241,7 +241,7 @@ class Update
     public static function go_update2()
     {
         global $xoopsDB;
-        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query") . " ADD `ispublic` enum('0','1')  COLLATE 'utf8_general_ci' NOT NULL COMMENT 'public mode' ";
+        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query") . " ADD `ispublic` enum('0','1','2') COLLATE 'utf8_general_ci' NOT NULL COMMENT 'public mode' ";
         $xoopsDB->queryF($sql) or Utility::web_error($sql);
         return true;
     }
@@ -250,9 +250,14 @@ class Update
     public static function go_update3()
     {
         global $xoopsDB, $xoopsUser;
-        $uid = $xoopsUser->uid();
-        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query_sn") . " ADD `uid` mediumint(8) unsigned NOT NULL default $uid COMMENT 'importer uid' ";
+        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query_sn") . " ADD `uid` mediumint(8) unsigned NOT NULL default 0 COMMENT 'importer uid' ";
         $xoopsDB->queryF($sql) or Utility::web_error($sql);
+        // 舊資料沒有匯入者，歸給執行升級的管理員；不把 uid 寫進欄位預設值
+        $uid = is_object($xoopsUser) ? (int) $xoopsUser->uid() : 0;
+        if ($uid) {
+            $sql = "UPDATE " . $xoopsDB->prefix("jill_query_sn") . " SET `uid` = {$uid}";
+            $xoopsDB->queryF($sql) or Utility::web_error($sql);
+        }
         return true;
     }
 
