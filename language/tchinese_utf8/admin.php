@@ -33,7 +33,7 @@ define('_MA_JILLQUERY_IMPORT_NOTE5', '匯入後，請記得設定欲顯示欄位
 define('_MA_JILLQUERY_IMPORT_NOTE6', '資料數越多，匯入時間越久，請耐心等候。');
 define('_MA_JILLQUERY_IMPORT_NOTE7', '範例檔：<a href="http://120.115.2.90/uploads/全臺灣國民小學通訊資料.xlsx">全臺灣國民小學通訊資料.xlsx</a>');
 
-//setsearch.php
+//setcol.php
 define('_MA_JILLQUERY_SETCOL_STEP1', '請先點選【設定搜尋運算符】的方式');
 define('_MA_JILLQUERY_SETCOL_STEP2', '(前台查詢頁面【示意圖】)');
 define('_MA_JILLQUERY_SEARCH', '查詢');
