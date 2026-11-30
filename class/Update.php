@@ -64,7 +64,7 @@ class Update
     {
         global $xoopsDB;
         $sql = 'ALTER TABLE ' . $xoopsDB->prefix('jill_query') . " ADD `tag_sn` SMALLINT(5) UNSIGNED NOT NULL  COMMENT 'tag id'  AFTER `read_group` ";
-        $xoopsDB->queryF($sql) or Utility::web_error($sql, __FILE__, __LINE__);
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
     }
 
     //新增標籤
@@ -91,7 +91,7 @@ class Update
             `enable` enum('0','1') NOT NULL default '1' COMMENT 'enabled',
             PRIMARY KEY  (`tag_sn`)
         ) ENGINE=MyISAM DEFAULT CHARSET=utf8";
-        $xoopsDB->queryF($sql) or Utility::web_error($sql, __FILE__, __LINE__);
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
     }
 
     //檢查qcsn 欄位為第一
@@ -157,7 +157,7 @@ class Update
     {
         global $xoopsDB;
         $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query") . " ADD `read_group` varchar(255) DEFAULT '[\"2\",\"3\"]' COLLATE 'utf8_general_ci' NOT NULL COMMENT 'read groups'";
-        $xoopsDB->queryF($sql) or redirect_header(XOOPS_URL, 3, $xoopsDB->error());
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
         return true;
     }
     //檢查某欄位是否存在
@@ -190,7 +190,7 @@ class Update
         global $xoopsDB;
 
         $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query_col") . " ADD `isLike` enum('0','1') NOT NULL DEFAULT '0' COMMENT 'keyword search' ";
-        $xoopsDB->queryF($sql) or redirect_header(XOOPS_URL, 3, $xoopsDB->error());
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
         return true;
     }
     //檢查某欄位是否存在
@@ -225,11 +225,7 @@ class Update
         global $xoopsDB;
         $sql    = "show columns from " . $xoopsDB->prefix("jill_query") . " where Field='editorEmail' && Type='varchar(255)' ";
         $result = $xoopsDB->query($sql);
-        if (empty($result)) {
-            return false;
-        }
-
-        return true;
+        return !empty($result->num_rows);
     }
 
     //執行更新
@@ -237,7 +233,7 @@ class Update
     {
         global $xoopsDB;
         $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query") . " ADD `passwd` varchar(255) COLLATE 'utf8_general_ci' NOT NULL COMMENT 'password'";
-        $xoopsDB->queryF($sql) or redirect_header(XOOPS_URL, 3, $xoopsDB->error());
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
         return true;
     }
 
@@ -245,8 +241,8 @@ class Update
     public static function go_update2()
     {
         global $xoopsDB;
-        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query") . " ADD `ispublic` enum('0','1')  COLLATE 'utf8_general_ci' NOT NULL COMMENT 'public mode' ";
-        $xoopsDB->queryF($sql) or redirect_header(XOOPS_URL, 3, $xoopsDB->error());
+        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query") . " ADD `ispublic` enum('0','1','2') COLLATE 'utf8_general_ci' NOT NULL COMMENT 'public mode' ";
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
         return true;
     }
 
@@ -254,9 +250,14 @@ class Update
     public static function go_update3()
     {
         global $xoopsDB, $xoopsUser;
-        $uid = $xoopsUser->uid();
-        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query_sn") . " ADD `uid` mediumint(8) unsigned NOT NULL default $uid COMMENT 'importer uid' ";
-        $xoopsDB->queryF($sql) or redirect_header(XOOPS_URL, 3, $xoopsDB->error());
+        $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query_sn") . " ADD `uid` mediumint(8) unsigned NOT NULL default 0 COMMENT 'importer uid' ";
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
+        // 舊資料沒有匯入者，歸給執行升級的管理員；不把 uid 寫進欄位預設值
+        $uid = is_object($xoopsUser) ? (int) $xoopsUser->uid() : 0;
+        if ($uid) {
+            $sql = "UPDATE " . $xoopsDB->prefix("jill_query_sn") . " SET `uid` = {$uid}";
+            $xoopsDB->queryF($sql) or Utility::web_error($sql);
+        }
         return true;
     }
 
@@ -265,7 +266,7 @@ class Update
     {
         global $xoopsDB;
         $sql = "ALTER TABLE " . $xoopsDB->prefix("jill_query") . " CHANGE `editorEmail` `editorEmail` text NOT NULL COMMENT 'undertaker emails' AFTER `directions` ";
-        $xoopsDB->queryF($sql) or redirect_header(XOOPS_URL, 3, $xoopsDB->error());
+        $xoopsDB->queryF($sql) or Utility::web_error($sql);
         return true;
     }
 
