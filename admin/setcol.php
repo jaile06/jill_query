@@ -31,7 +31,7 @@ switch ($op) {
     case 'col_save_title':
         Tools::raw_output();
         Tools::chk_ajax_token();
-        echo Jill_query_col::save_title($qsn, Request::getString('id'), Request::getString('value'));
+        echo Jill_query_col::save_title($qsn, Request::getString('id'), Request::getText('value'));
         exit;
 
     //AJAX：拖曳排序
